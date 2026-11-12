@@ -34,4 +34,17 @@ public class GlobalExceptionHandler {
         });
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
     }
-}
+
+    @ExceptionHandler(AccountNotfoundException.class)
+    public  ResponseEntity<Map<String, String>> handleAccountNotFound(AccountNotfoundException ex) {
+        Map<String, String> response = Map.of("message",ex.getMessage());
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+    }
+
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<Map<String,String>> handleIllegalStateException(IllegalStateException ex) {
+        Map<String,String> response = Map.of("message", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+    }
+ }
